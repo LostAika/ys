@@ -885,7 +885,7 @@
     </footer>
 
     <!-- scroll to top progress button -->
-    <button type="button" id="backToTop" aria-label="Наверх" class="fixed bottom-[76px] right-4 md:bottom-[116px] md:right-10 w-11 h-11 md:w-12 md:h-12 bg-[#222] rounded-full border-2 border-yellow-500 flex items-center justify-center opacity-0 invisible translate-y-4 transition-all duration-300 z-40 hover:bg-yellow-500 hover:text-gray-900 text-yellow-500 shadow-lg">
+    <button type="button" id="backToTop" aria-label="Наверх" class="fixed bottom-[104px] right-[26px] md:bottom-[124px] md:right-10 w-11 h-11 md:w-12 md:h-12 bg-[#222] rounded-full border-2 border-yellow-500 flex items-center justify-center opacity-0 invisible translate-y-4 transition-all duration-300 z-40 hover:bg-yellow-500 hover:text-gray-900 text-yellow-500 shadow-lg">
         <i data-lucide="chevron-up" class="w-5 h-5 md:w-6 md:h-6 absolute"></i>
         <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
             <circle class="text-gray-700" stroke-width="2" stroke="currentColor" fill="transparent" r="16" cx="18" cy="18"></circle>
@@ -894,8 +894,8 @@
     </button>
 
     <!-- floating action button -->
-    <button type="button" aria-label="Оставить заявку" id="floatingLeadButton" class="fixed bottom-4 right-4 md:bottom-10 md:right-10 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold w-12 h-12 md:w-auto md:h-auto md:py-4 md:px-6 rounded-full shadow-[0_0_20px_rgba(255,238,0,0.45)] z-40 flex items-center justify-center gap-2 transition transform hover:scale-105 border-2 border-gray-900">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6">
+    <button type="button" aria-label="Оставить заявку" id="floatingLeadButton" class="fixed bottom-5 right-4 md:bottom-10 md:right-10 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold w-16 h-16 md:w-auto md:h-auto md:py-4 md:px-6 rounded-full shadow-[0_0_20px_rgba(255,238,0,0.45)] z-40 flex items-center justify-center gap-2 transition border-2 border-gray-900 animate-bounce hover:[animation-play-state:paused]" style="animation-duration: 2s;">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-7 h-7 md:w-6 md:h-6 shrink-0">
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.896-1.596-5.496-3.909-7.474-6.945l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
         </svg>
         <span class="hidden md:inline">Оставить заявку</span>
@@ -1034,6 +1034,7 @@
         const BRANCHES = {
             oktyabrskaya: {
                 id: 'oktyabrskaya',
+                crmShopId: 138, // Луночарка (Заречье, Октябрьская, 11Б/1)
                 shortName: 'Октябрьская, 11Б/1',
                 fullName: 'Заречье, ул. Октябрьская, 11Б/1',
                 hours: 'Ежедневно 10:00-20:00',
@@ -1045,6 +1046,7 @@
             },
             khomyakovo: {
                 id: 'khomyakovo',
+                crmShopId: 137, // Хомяково (ул. Хомяковская, 6)
                 shortName: 'Хомяковская, 6',
                 fullName: 'пос. Хомяково, ул. Хомяковская, 6',
                 hours: 'Ежедневно 11:00-19:00',
@@ -1061,6 +1063,11 @@
         function getBranchLabel(key) {
             if (key === 'courier') return 'Курьер по Туле';
             return BRANCHES[key] ? BRANCHES[key].shortName : BRANCHES.oktyabrskaya.shortName;
+        }
+
+        function getCrmShopId(key) {
+            if (key === 'courier') return null; // Заявки с курьером — общие для всех филиалов
+            return BRANCHES[key] ? BRANCHES[key].crmShopId : null;
         }
 
         function updateQuizMessengerLinks() {
@@ -1255,6 +1262,9 @@
         }
 
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxU95W0x4tF2FHo0BQdFScwz7gZyI3E0dkTE4AU66XKsgfFfzflOQ5kivy7xptlMpRS/exec';
+        const CRM_1REMONT_TOKEN = 'a4-mmMQvCEvYNKNbKoEnmMvmSYAKvL1O';
+        const CRM_1REMONT_INTAKE_URL = `https://crm.1remont.su/api/v1/public/leads/intake/${CRM_1REMONT_TOKEN}`;
+        const PAGE_OPENED_AT = Date.now();
 
         // --- ДИНАМИЧЕСКИЙ ЗАГОЛОВОК И МУЛЬТИЛЕНДИНГ (UTM) ---
         let words = ["телефонов", "ноутбуков", "iPhone", "Samsung", "Xiaomi", "планшетов"];
@@ -1777,15 +1787,35 @@
             if (e.target === policyModal) hideModalEl(policyModal);
         });
 
-        // form submits
-        function sendToGoogle(payload, formElement, statusElement, buttonElement, originalBtnText) {
+        // form submits (Google Таблица + 1Remont CRM)
+        function sendLead(googlePayload, crmPayload, formElement, statusElement, buttonElement, originalBtnText) {
+            // 1. Отправка в Google Таблицу
             fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            }).catch(error => console.error("Ошибка сети:", error));
+                body: JSON.stringify(googlePayload)
+            }).catch(error => console.error("Ошибка Google Script:", error));
 
+            // 2. Отправка в 1Remont CRM
+            const crmBody = {
+                name: (crmPayload.name || '').trim(),
+                phone: (crmPayload.phone || '').trim(),
+                model: (crmPayload.model || '').trim(),
+                problem: (crmPayload.problem || '').trim(),
+                shop_id: crmPayload.shop_id ?? null,
+                hp: crmPayload.hp || '',
+                ts: PAGE_OPENED_AT,
+                captcha: ''
+            };
+
+            fetch(CRM_1REMONT_INTAKE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(crmBody)
+            }).catch(error => console.error("Ошибка 1Remont CRM:", error));
+
+            // 3. Цель Яндекс.Метрики
             if (typeof ym !== 'undefined') {
                 ym(111251316, 'reachGoal', 'lead');
             }
@@ -1829,7 +1859,7 @@
                     return;
                 }
 
-                if (leadSource === 'КНОПКА КУРЬЕРА' || branchKey === 'courier') {
+                if (branchKey === 'courier') {
                     problem = `${branchTag} [КУРЬЕР] ${problem}`;
                 } else {
                     problem = `${branchTag} ${problem}`;
@@ -1841,8 +1871,16 @@
                 submitBtn.disabled = true;
                 formStatus.classList.add('hidden');
 
-                const payload = { name: name, phone: phone, problem: problem, honeypot: honeypot };
-                sendToGoogle(payload, leadForm, formStatus, submitBtn, originalBtnText);
+                const googlePayload = { name: name, phone: phone, problem: problem, honeypot: honeypot };
+                const crmPayload = {
+                    name: name,
+                    phone: phone,
+                    model: '',
+                    problem: problem,
+                    shop_id: getCrmShopId(branchKey),
+                    hp: honeypot
+                };
+                sendLead(googlePayload, crmPayload, leadForm, formStatus, submitBtn, originalBtnText);
             });
         }
 
@@ -1870,8 +1908,19 @@
                 quizStatus.classList.add('hidden');
 
                 const formattedProblem = `[Филиал: ${getBranchLabel(branchKey)}] [КВИЗ] ${quizData[currentDevice].name} (${currentModel}) - ${currentProblem} (Ожидает звонка)`;
-                const payload = { name: name, phone: phone, problem: formattedProblem, honeypot: honeypot };
-                sendToGoogle(payload, quizForm, quizStatus, submitBtn, originalBtnText);
+                const crmModel = currentDevice === 'apple' ? currentModel : `${quizData[currentDevice].name} (${currentModel})`;
+                const crmProblem = `[Филиал: ${getBranchLabel(branchKey)}] [КВИЗ] ${currentProblem} (Ожидает звонка)`;
+
+                const googlePayload = { name: name, phone: phone, problem: formattedProblem, honeypot: honeypot };
+                const crmPayload = {
+                    name: name,
+                    phone: phone,
+                    model: crmModel,
+                    problem: crmProblem,
+                    shop_id: getCrmShopId(branchKey),
+                    hp: honeypot
+                };
+                sendLead(googlePayload, crmPayload, quizForm, quizStatus, submitBtn, originalBtnText);
             });
         }
 
@@ -1898,8 +1947,17 @@
                 submitBtn.disabled = true;
                 exitStatus.classList.add('hidden');
 
-                const payload = { name: "поймал уходящего с сайта", phone: phone, problem: `[Филиал: ${getBranchLabel(branchKey)}] Забрал скидку 500 рублей`, honeypot: honeypot };
-                sendToGoogle(payload, exitForm, exitStatus, submitBtn, originalBtnText);
+                const exitProblem = `[Филиал: ${getBranchLabel(branchKey)}] Забрал скидку 500 рублей`;
+                const googlePayload = { name: "поймал уходящего с сайта", phone: phone, problem: exitProblem, honeypot: honeypot };
+                const crmPayload = {
+                    name: "поймал уходящего с сайта",
+                    phone: phone,
+                    model: '',
+                    problem: exitProblem,
+                    shop_id: getCrmShopId(branchKey),
+                    hp: honeypot
+                };
+                sendLead(googlePayload, crmPayload, exitForm, exitStatus, submitBtn, originalBtnText);
             });
         }
     </script>
