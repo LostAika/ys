@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23111827'/%3E%3Cpolyline points='8,7 12,13 16,7' stroke-width='2.5' stroke='%23FFEE00' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='18' r='2' fill='%23FFEE00' stroke='none'/%3E%3C/svg%3E">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="120x120" href="favicon-120x120.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
@@ -49,7 +53,6 @@
 
         ym(111251316, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/111251316" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <!-- schema.org local business (2 филиала) -->
     <script type="application/ld+json">
@@ -67,7 +70,7 @@
           "@type": "PostalAddress",
           "streetAddress": "ул. Октябрьская, 11Б/1",
           "addressLocality": "Тула",
-		  "postalCode": "300002"
+          "postalCode": "300002",
           "addressCountry": "RU"
         },
         "openingHoursSpecification": {
@@ -113,7 +116,8 @@
     ]
     </script>
 </head>
-<body class="bg-[#0f0f0f] font-sans text-gray-300 selection:bg-yellow-500 selection:text-gray-900 relative overflow-x-hidden">
+<body class="bg-[#0f0f0f] font-sans text-gray-300 selection:bg-yellow-500 selection:text-gray-900 relative overflow-x-clip">
+    <noscript><div><img src="https://mc.yandex.ru/watch/111251316" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <!-- mobile sidebar -->
     <div id="mobileMenuOverlay" class="fixed inset-0 bg-black bg-opacity-80 z-[80] hidden transition-opacity backdrop-blur-sm"></div>
@@ -123,7 +127,7 @@
                 <i data-lucide="cpu" class="w-6 h-6 text-yellow-500"></i>
                 Меню
             </span>
-            <button type="button" id="closeMenuBtn" class="text-gray-500 hover:text-yellow-500 text-3xl font-light leading-none transition">&times;</button>
+            <button type="button" id="closeMenuBtn" aria-label="Закрыть меню" class="text-gray-500 hover:text-yellow-500 text-3xl font-light leading-none transition">&times;</button>
         </div>
         <nav class="flex flex-col p-6 gap-6 overflow-y-auto">
             <a href="#hero-section" class="mobile-link text-gray-300 hover:text-yellow-500 hover:translate-x-2 transition-all font-medium text-lg border-b border-gray-800/50 pb-4">Главная</a>
@@ -154,13 +158,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </button>
-                <a href="#" class="flex items-center hover:opacity-80 transition">
-                    <svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7 text-yellow-500 -mr-1.5" stroke="currentColor">
+                <a href="#" class="flex items-center hover:opacity-80 transition" aria-label="Yellow Сервис">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 sm:w-7 sm:h-7 text-yellow-500 -mr-1.5" stroke="currentColor">
                         <polyline points="6,4 12,13 18,4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle cx="12" cy="20" r="2.5" fill="currentColor" stroke="none"/>
                     </svg>
                     <span class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white">
-                        ellowСервис
+                        <span class="sr-only">Y</span>ellowСервис
                     </span>
                 </a>
             </div>
@@ -215,7 +219,7 @@
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="#quiz-section" class="w-full sm:w-auto bg-yellow-500 text-gray-900 font-bold py-4 px-8 rounded-xl text-lg hover:bg-yellow-400 hover:shadow-[0_0_25px_rgba(255,238,0,0.5)] transition transform hover:-translate-y-1">Рассчитать стоимость</a>
-                <a id="heroTgBtn" href="https://t.me/+79952938949" target="_blank" class="w-full sm:w-auto bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-4 px-8 rounded-xl text-lg transition flex items-center justify-center gap-2">
+                <a id="heroTgBtn" href="https://t.me/+79952938949" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-4 px-8 rounded-xl text-lg transition flex items-center justify-center gap-2">
                     <i data-lucide="send" class="w-5 h-5 text-yellow-500"></i> Оценка по фото
                 </a>
             </div>
@@ -255,19 +259,19 @@
                 <div id="quiz-step-1" class="quiz-step block transition-opacity duration-300">
                     <h3 class="text-xl font-bold mb-6 text-center text-white">Какое устройство сломалось?</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <button class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="apple">
+                        <button type="button" class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="apple">
                             <i data-lucide="smartphone" class="w-10 h-10 text-gray-300"></i>
                             <span class="font-bold text-gray-200">Apple (iPhone)</span>
                         </button>
-                        <button class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="android">
+                        <button type="button" class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="android">
                             <i data-lucide="cpu" class="w-10 h-10 text-gray-300"></i>
                             <span class="font-bold text-gray-200">Android смартфоны</span>
                         </button>
-                        <button class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="laptop">
+                        <button type="button" class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="laptop">
                             <i data-lucide="laptop" class="w-10 h-10 text-gray-300"></i>
                             <span class="font-bold text-gray-200">Ноутбуки и ПК</span>
                         </button>
-                        <button class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="other">
+                        <button type="button" class="quiz-btn border-2 border-gray-700 hover:border-yellow-500 bg-[#222] hover:bg-[#2a2a2a] rounded-xl p-6 transition flex flex-col items-center gap-3" data-step="1" data-value="other">
                             <i data-lucide="settings" class="w-10 h-10 text-gray-300"></i>
                             <span class="font-bold text-gray-200">Планшеты и другое</span>
                         </button>
@@ -276,14 +280,14 @@
 
                 <!-- Шаг 2: Выбор модели -->
                 <div id="quiz-step-2" class="quiz-step hidden transition-opacity duration-300">
-                    <button id="btn-back-1" class="text-yellow-500 hover:text-yellow-400 text-sm mb-4 font-semibold flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Назад</button>
+                    <button type="button" id="btn-back-1" class="text-yellow-500 hover:text-yellow-400 text-sm mb-4 font-semibold flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Назад</button>
                     <h3 class="text-xl font-bold mb-6 text-center text-white">Уточните модель или бренд</h3>
                     <div id="models-container"></div>
                 </div>
 
                 <!-- Шаг 3: Проблема -->
                 <div id="quiz-step-3" class="quiz-step hidden transition-opacity duration-300">
-                    <button id="btn-back-2" class="text-yellow-500 hover:text-yellow-400 text-sm mb-4 font-semibold flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Назад</button>
+                    <button type="button" id="btn-back-2" class="text-yellow-500 hover:text-yellow-400 text-sm mb-4 font-semibold flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Назад</button>
                     <h3 class="text-xl font-bold mb-6 text-center text-white">Что случилось с <span id="display-model" class="text-yellow-500 border-b border-yellow-500/50 pb-0.5">вашим устройством</span>?</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="problems-container"></div>
                 </div>
@@ -327,11 +331,11 @@
                     <div class="max-w-md mx-auto">
                         <p class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold mb-2">Или напишите нам в чат:</p>
                         <div class="grid grid-cols-2 gap-2.5 mb-2">
-                            <a href="#" id="tg-result-btn" target="_blank" class="flex items-center justify-center gap-2 bg-[#222] border border-[#2AABEE]/60 hover:border-[#2AABEE] hover:bg-[#2AABEE]/10 text-white font-bold py-2.5 px-3 rounded-xl transition text-xs sm:text-sm">
+                            <a href="#" id="tg-result-btn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#222] border border-[#2AABEE]/60 hover:border-[#2AABEE] hover:bg-[#2AABEE]/10 text-white font-bold py-2.5 px-3 rounded-xl transition text-xs sm:text-sm">
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Telegram_Messenger.png" alt="Telegram" class="w-5 h-5 object-contain shrink-0">
                                 Telegram
                             </a>
-                            <a href="#" id="max-result-btn" target="_blank" class="flex items-center justify-center gap-2 bg-[#222] border border-gray-700 hover:border-yellow-500 hover:text-yellow-500 text-white font-bold py-2.5 px-3 rounded-xl transition text-xs sm:text-sm">
+                            <a href="#" id="max-result-btn" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#222] border border-gray-700 hover:border-yellow-500 hover:text-yellow-500 text-white font-bold py-2.5 px-3 rounded-xl transition text-xs sm:text-sm">
                                 <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Max_logo_2025.png" alt="MAX" class="w-5 h-5 object-contain rounded-md shrink-0">
                                 MAX
                             </a>
@@ -355,7 +359,7 @@
                 
                 <!-- Спойлер: Защита экранов -->
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-yellow-500/50 transition duration-300 overflow-hidden group">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
                         <div class="flex items-center gap-3.5 sm:gap-4">
                             <div class="w-11 h-11 sm:w-12 sm:h-12 bg-gray-800 rounded-xl flex items-center justify-center group-hover:bg-yellow-500/20 transition shrink-0">
                                 <i data-lucide="shield-check" class="w-6 h-6 text-yellow-500"></i>
@@ -377,7 +381,7 @@
                                         <span class="font-bold text-white text-right whitespace-nowrap ml-4">от 600 ₽</span>
                                     </div>
                                 </div>
-                                <button onclick="document.getElementById('leadButton').click()" class="w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Уточнить наличие на мою модель</button>
+                                <button type="button" class="price-lead-btn w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Уточнить наличие на мою модель</button>
                             </div>
                         </div>
                     </div>
@@ -385,7 +389,7 @@
 
                 <!-- Спойлер: Apple -->
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-yellow-500/50 transition duration-300 overflow-hidden group">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
                         <div class="flex items-center gap-3.5 sm:gap-4">
                             <div class="w-11 h-11 sm:w-12 sm:h-12 bg-gray-800 rounded-xl flex items-center justify-center group-hover:bg-yellow-500/20 transition shrink-0">
                                 <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
@@ -431,7 +435,7 @@
                                         <span class="font-bold text-white text-right whitespace-nowrap ml-4">от 2 000 ₽</span>
                                     </div>
                                 </div>
-                                <button onclick="document.getElementById('leadButton').click()" class="w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-yellow-500 font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать стоимость для моего iPhone</button>
+                                <button type="button" class="price-lead-btn w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-yellow-500 font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать стоимость для моего iPhone</button>
                             </div>
                         </div>
                     </div>
@@ -439,7 +443,7 @@
 
                 <!-- Спойлер: Android -->
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-yellow-500/50 transition duration-300 overflow-hidden group">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
                         <div class="flex items-center gap-3.5 sm:gap-4">
                             <div class="w-11 h-11 sm:w-12 sm:h-12 bg-gray-800 rounded-xl flex items-center justify-center group-hover:bg-yellow-500/20 transition shrink-0">
                                 <i data-lucide="cpu" class="w-6 h-6 text-green-500"></i>
@@ -481,7 +485,7 @@
                                         <span class="font-bold text-white text-right whitespace-nowrap ml-4">от 1 500 ₽</span>
                                     </div>
                                 </div>
-                                <button onclick="document.getElementById('leadButton').click()" class="w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать стоимость для моего Android</button>
+                                <button type="button" class="price-lead-btn w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать стоимость для моего Android</button>
                             </div>
                         </div>
                     </div>
@@ -489,7 +493,7 @@
                 
                 <!-- Спойлер: Планшеты -->
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-yellow-500/50 transition duration-300 overflow-hidden group">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
                         <div class="flex items-center gap-3.5 sm:gap-4">
                             <div class="w-11 h-11 sm:w-12 sm:h-12 bg-gray-800 rounded-xl flex items-center justify-center group-hover:bg-yellow-500/20 transition shrink-0">
                                 <i data-lucide="tablet" class="w-6 h-6 text-purple-400"></i>
@@ -523,7 +527,7 @@
                                         <span class="font-bold text-white text-right whitespace-nowrap ml-4">от 2 000 ₽</span>
                                     </div>
                                 </div>
-                                <button onclick="document.getElementById('leadButton').click()" class="w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать ремонт моего планшета</button>
+                                <button type="button" class="price-lead-btn w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать ремонт моего планшета</button>
                             </div>
                         </div>
                     </div>
@@ -531,7 +535,7 @@
 
                 <!-- Спойлер: Ноутбуки -->
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-yellow-500/50 transition duration-300 overflow-hidden group">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none accordion-btn">
                         <div class="flex items-center gap-3.5 sm:gap-4">
                             <div class="w-11 h-11 sm:w-12 sm:h-12 bg-gray-800 rounded-xl flex items-center justify-center group-hover:bg-yellow-500/20 transition shrink-0">
                                 <i data-lucide="laptop" class="w-6 h-6 text-blue-400"></i>
@@ -561,7 +565,7 @@
                                         <span class="font-bold text-white text-right whitespace-nowrap ml-4">от 800 ₽</span>
                                     </div>
                                 </div>
-                                <button onclick="document.getElementById('leadButton').click()" class="w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать ремонт моего ноутбука</button>
+                                <button type="button" class="price-lead-btn w-full bg-[#222] border border-gray-700 hover:border-yellow-500 text-white font-bold py-3 rounded-xl transition text-sm flex items-center justify-center gap-2">Рассчитать ремонт моего ноутбука</button>
                             </div>
                         </div>
                     </div>
@@ -606,7 +610,7 @@
                 <div class="bg-[#1a1a1a] p-5 rounded-2xl border border-gray-800 shadow-lg flex flex-col gap-4">
                     <div class="bg-[#222] rounded-br-2xl rounded-tr-2xl rounded-tl-2xl p-3 w-4/5 border border-gray-700">
                         <p class="text-[10px] text-yellow-500 font-bold mb-1 uppercase tracking-wider">Yellow Сервис</p>
-                        <p class="text-sm text-gray-300">Здраствуйте. Поклеили пленку,села идеально, ни одного пузыря. Устройство готово к выдаче, можете приходить забирать.</p>
+                        <p class="text-sm text-gray-300">Здравствуйте. Поклеили пленку, села идеально, ни одного пузыря. Устройство готово к выдаче, можете приходить забирать.</p>
                     </div>
                     <div class="bg-[#306646] rounded-bl-2xl rounded-tr-2xl rounded-tl-2xl p-3 w-4/5 self-end shadow-md mb-auto">
                         <p class="text-[10px] text-green-200 font-bold mb-1 uppercase tracking-wider">Дмитрий В.</p>
@@ -641,19 +645,19 @@
 
                 <div id="galleryWrapper" class="flex overflow-x-auto gap-5 pb-6 px-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] scroll-smooth">
                     <div class="flex-none w-72 h-48 md:w-80 md:h-56 rounded-xl shadow-lg overflow-hidden snap-center border border-gray-800 bg-[#1a1a1a]">
-                        <img src="https://avatars.mds.yandex.net/get-altay/20781708/2a0000019f6f90f8fa9a9223542539864df4/XXXL" alt="Ремонт смартфона" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
+                        <img src="https://avatars.mds.yandex.net/get-altay/20781708/2a0000019f6f90f8fa9a9223542539864df4/XXXL" alt="Ремонт смартфона в Yellow Сервис" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
                     </div>
                     <div class="flex-none w-72 h-48 md:w-80 md:h-56 rounded-xl shadow-lg overflow-hidden snap-center border border-gray-800 bg-[#1a1a1a]">
-                        <img src="https://avatars.mds.yandex.net/get-altay/20420873/2a0000019f6f90df40be0b4709eb4a7a5334/XXXL" alt="Профессиональное оборудование" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
+                        <img src="https://avatars.mds.yandex.net/get-altay/20420873/2a0000019f6f90df40be0b4709eb4a7a5334/XXXL" alt="Профессиональное оборудование для пайки" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
                     </div>
                     <div class="flex-none w-72 h-48 md:w-80 md:h-56 rounded-xl shadow-lg overflow-hidden snap-center border border-gray-800 bg-[#1a1a1a]">
-                        <img src="https://avatars.mds.yandex.net/get-altay/19785895/2a0000019f6f90f40e5e6588142cbb428363/XXXL" alt="Ремонт ноутбука" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
+                        <img src="https://avatars.mds.yandex.net/get-altay/19785895/2a0000019f6f90f40e5e6588142cbb428363/XXXL" alt="Ремонт и обслуживание ноутбуков" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
                     </div>
                     <div class="flex-none w-72 h-48 md:w-80 md:h-56 rounded-xl shadow-lg overflow-hidden snap-center border border-gray-800 bg-[#1a1a1a]">
-                        <img src="https://avatars.mds.yandex.net/get-altay/20336841/2a0000019f6f90e26d4003773119bc57af95/XXXL" alt="Ремонт ноутбука" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
+                        <img src="https://avatars.mds.yandex.net/get-altay/20336841/2a0000019f6f90e26d4003773119bc57af95/XXXL" alt="Рабочее место мастера по ремонту электроники" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
                     </div>
                     <div class="flex-none w-72 h-48 md:w-80 md:h-56 rounded-xl shadow-lg overflow-hidden snap-center border border-gray-800 bg-[#1a1a1a]">
-                        <img src="https://avatars.mds.yandex.net/get-altay/19840634/2a0000019f6f90ef52017b703412568383a5/XXXL" alt="Ремонт ноутбука" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
+                        <img src="https://avatars.mds.yandex.net/get-altay/19840634/2a0000019f6f90ef52017b703412568383a5/XXXL" alt="Диагностика и компонентный ремонт плат" loading="lazy" class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition duration-500">
                     </div>
                 </div>
 
@@ -685,7 +689,7 @@
                             <i data-lucide="search" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-gray-200">Бесплатная диагностика</h4>
+                            <h3 class="font-bold text-gray-200">Бесплатная диагностика</h3>
                             <p class="text-sm text-gray-500 leading-snug mt-1">Не берем деньги за осмотр, даже при отказе от ремонта.</p>
                         </div>
                     </div>
@@ -694,7 +698,7 @@
                             <i data-lucide="shield" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-gray-200">Гарантия до 1 года</h4>
+                            <h3 class="font-bold text-gray-200">Гарантия до 1 года</h3>
                             <p class="text-sm text-gray-500 leading-snug mt-1">Отвечаем рублем за каждую установленную запчасть.</p>
                         </div>
                     </div>
@@ -704,22 +708,22 @@
             <div class="w-full md:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="bg-[#1a1a1a] p-5 rounded-2xl border border-gray-800 shadow-lg flex flex-col h-full hover:border-gray-700 transition">
                     <i data-lucide="cpu" class="w-8 h-8 mb-3 text-yellow-500"></i>
-                    <h4 class="font-bold text-gray-200 mb-1">Пайка компонентов</h4>
+                    <h3 class="font-bold text-gray-200 mb-1">Пайка компонентов</h3>
                     <p class="text-sm text-gray-500">Восстановление контактных дорожек, замена сгоревших элементов и реболл BGA-чипов.</p>
                 </div>
                 <div class="bg-[#1a1a1a] p-5 rounded-2xl border border-gray-800 shadow-lg flex flex-col h-full hover:border-gray-700 transition">
                     <i data-lucide="activity" class="w-8 h-8 mb-3 text-yellow-500"></i>
-                    <h4 class="font-bold text-gray-200 mb-1">Чтение логов</h4>
+                    <h3 class="font-bold text-gray-200 mb-1">Чтение логов</h3>
                     <p class="text-sm text-gray-500">Расшифровка panic-логов и программных сбоев для точного поиска проблемы.</p>
                 </div>
                 <div class="bg-[#1a1a1a] p-5 rounded-2xl border border-gray-800 shadow-lg flex flex-col h-full hover:border-gray-700 transition">
                     <i data-lucide="zap" class="w-8 h-8 mb-3 text-yellow-500"></i>
-                    <h4 class="font-bold text-gray-200 mb-1">Ремонт цепей питания</h4>
+                    <h3 class="font-bold text-gray-200 mb-1">Ремонт цепей питания</h3>
                     <p class="text-sm text-gray-500">Поиск короткого замыкания, замена контроллеров заряда и аудиокодеков.</p>
                 </div>
                 <div class="bg-[#1a1a1a] p-5 rounded-2xl border border-gray-800 shadow-lg flex flex-col h-full hover:border-gray-700 transition">
                     <i data-lucide="hard-drive" class="w-8 h-8 mb-3 text-yellow-500"></i>
-                    <h4 class="font-bold text-gray-200 mb-1">Программаторы</h4>
+                    <h3 class="font-bold text-gray-200 mb-1">Программаторы</h3>
                     <p class="text-sm text-gray-500">Работаем с JCID V1SE. Восстанавливаем Face ID (TrueDepth), True-Tone и прописываем АКБ.</p>
                 </div>
             </div>
@@ -733,7 +737,7 @@
             
             <div class="space-y-4">
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-gray-700 transition overflow-hidden">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none faq-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none faq-btn">
                         <h3 class="text-lg sm:text-xl font-bold text-gray-200 pr-4">Сохранятся ли мои данные при ремонте?</h3>
                         <svg class="w-6 h-6 text-yellow-500 transform transition-transform duration-300 faq-icon shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -747,7 +751,7 @@
                 </div>
                 
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-gray-700 transition overflow-hidden">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none faq-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none faq-btn">
                         <h3 class="text-lg sm:text-xl font-bold text-gray-200 pr-4">Сколько времени занимает ремонт?</h3>
                         <svg class="w-6 h-6 text-yellow-500 transform transition-transform duration-300 faq-icon shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -755,13 +759,13 @@
                     </button>
                     <div class="faq-answer grid grid-rows-[0fr] transition-all duration-300">
                         <div class="overflow-hidden">
-                            <p class="text-gray-400 px-5 sm:px-6 pb-6">Стандартные процедуры, такие как замена дисплея, аккумулятора или разъема зарядки, занимают от 30 минут. Если требуется сложный компонентный ремонт платы или восстановление после воды, сроки могут составить 1–3 дня после диагностики.</p>
+                            <p class="text-gray-400 px-5 sm:px-6 pb-6">Стандартные процедуры, такие как замена дисплея, аккумулятора или разъема зарядки, занимают от 20 минут. Если требуется сложный компонентный ремонт платы или восстановление после воды, сроки могут составить 1–3 дня после диагностики.</p>
                         </div>
                     </div>
                 </div>
                 
                 <div class="bg-[#1a1a1a] border border-gray-800 rounded-2xl shadow-md hover:border-gray-700 transition overflow-hidden">
-                    <button class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none faq-btn">
+                    <button type="button" class="w-full text-left p-5 sm:p-6 flex justify-between items-center focus:outline-none faq-btn">
                         <h3 class="text-lg sm:text-xl font-bold text-gray-200 pr-4">Какую гарантию вы даете?</h3>
                         <svg class="w-6 h-6 text-yellow-500 transform transition-transform duration-300 faq-icon shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -858,17 +862,17 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-8">
                 <div class="text-left">
                     <div class="flex items-center opacity-70 mb-3">
-                        <svg viewBox="0 0 24 24" class="w-5 h-5 text-yellow-600 -mr-1" stroke="currentColor">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5 text-yellow-600 -mr-1" stroke="currentColor">
                             <polyline points="6,4 12,13 18,4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                             <circle cx="12" cy="20" r="2.5" fill="currentColor" stroke="none"/>
                         </svg>
-                        <span class="text-lg font-bold tracking-tight text-gray-400">ellowСервис</span>
+                        <span class="text-lg font-bold tracking-tight text-gray-400"><span class="sr-only">Y</span>ellowСервис</span>
                     </div>
                     <p class="text-sm">Профессиональный ремонт цифровой техники в Туле. Инженерный подход и гарантия качества.</p>
                 </div>
                 
                 <div class="text-[11px] leading-relaxed text-gray-600 text-left md:text-right">
-                    <h4 class="font-bold text-gray-500 mb-1 uppercase tracking-wider">Наши услуги:</h4>
+                    <p class="font-bold text-gray-500 mb-1 uppercase tracking-wider">Наши услуги:</p>
                     <p class="mb-1">Срочный ремонт телефонов в Туле: Зареченский район (ул. Октябрьская, 11Б/1) и поселок Хомяково (ул. Хомяковская, 6). Замена стекла, экрана, дисплейного модуля на iPhone, Samsung, Xiaomi, Tecno.</p>
                     <p>Замена разъема зарядки, замена аккумулятора, прошивка и восстановление после воды. Замена динамика и микрофона. Ремонт ноутбуков: чистка от пыли, замена термопасты, замена матрицы. Защита экрана гидрогелевой пленкой.</p>
                 </div>
@@ -881,7 +885,7 @@
     </footer>
 
     <!-- scroll to top progress button -->
-    <button id="backToTop" aria-label="Наверх" class="fixed bottom-[76px] right-4 md:bottom-[116px] md:right-10 w-11 h-11 md:w-12 md:h-12 bg-[#222] rounded-full border-2 border-yellow-500 flex items-center justify-center opacity-0 invisible translate-y-4 transition-all duration-300 z-40 hover:bg-yellow-500 hover:text-gray-900 text-yellow-500 shadow-lg">
+    <button type="button" id="backToTop" aria-label="Наверх" class="fixed bottom-[76px] right-4 md:bottom-[116px] md:right-10 w-11 h-11 md:w-12 md:h-12 bg-[#222] rounded-full border-2 border-yellow-500 flex items-center justify-center opacity-0 invisible translate-y-4 transition-all duration-300 z-40 hover:bg-yellow-500 hover:text-gray-900 text-yellow-500 shadow-lg">
         <i data-lucide="chevron-up" class="w-5 h-5 md:w-6 md:h-6 absolute"></i>
         <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 36 36">
             <circle class="text-gray-700" stroke-width="2" stroke="currentColor" fill="transparent" r="16" cx="18" cy="18"></circle>
@@ -898,7 +902,7 @@
     </button>
 
     <!-- standard lead modal -->
-    <div id="modal" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-[50] transition-opacity backdrop-blur-sm px-4">
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-[50] transition-opacity backdrop-blur-sm px-4">
         <div class="bg-[#1a1a1a] border border-gray-800 p-6 sm:p-8 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.5)] w-full max-w-md relative">
             <button type="button" aria-label="Закрыть" id="closeModal" class="absolute top-4 right-5 text-gray-500 hover:text-white text-3xl font-bold leading-none transition">&times;</button>
             
@@ -949,7 +953,7 @@
     </div>
 
     <!-- exit intent popup -->
-    <div id="exitPopup" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-[60] transition-opacity backdrop-blur-md px-4">
+    <div id="exitPopup" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-[60] transition-opacity backdrop-blur-md px-4">
         <div class="bg-[#1a1a1a] border-2 border-yellow-500 p-6 sm:p-8 rounded-3xl shadow-[0_0_50px_rgba(255,238,0,0.3)] w-full max-w-md relative text-center transform scale-95 transition-transform duration-300">
             <button type="button" aria-label="Закрыть" id="closeExitPopup" class="absolute top-4 right-5 text-gray-500 hover:text-white text-3xl font-bold leading-none transition">&times;</button>
             
@@ -987,9 +991,9 @@
     </div>
 
     <!-- privacy policy modal -->
-    <div id="policyModal" class="fixed inset-0 bg-black bg-opacity-80 hidden flex items-center justify-center z-[70] transition-opacity backdrop-blur-sm px-4">
+    <div id="policyModal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-[70] transition-opacity backdrop-blur-sm px-4">
         <div class="bg-[#1a1a1a] border border-gray-800 p-6 md:p-8 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.5)] w-full max-w-2xl relative max-h-[80vh] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-gray-700 [&::-webkit-scrollbar-thumb]:rounded-full">
-            <button type="button" aria-label="Закрыть политику" id="closePolicyModal" class="absolute top-4 right-5 text-gray-500 hover:text-white text-3xl font-bold leading-none transition sticky float-right">&times;</button>
+            <button type="button" aria-label="Закрыть политику" id="closePolicyModal" class="sticky top-0 float-right -mt-2 -mr-1 text-gray-500 hover:text-white text-3xl font-bold leading-none transition bg-[#1a1a1a]/90 rounded-lg px-1.5">&times;</button>
             
             <h3 class="text-2xl font-bold mb-6 text-white pr-8">Политика конфиденциальности</h3>
             
@@ -1010,6 +1014,19 @@
     <script>
         // initialize icons
         lucide.createIcons();
+
+        // helper для показа/скрытия модалок без конфликта hidden и flex
+        function showModalEl(el) {
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function hideModalEl(el) {
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
 
         // ---------------------------------------------
         // КОНФИГ ФИЛИАЛОВ И 2 РАЗНЫХ КАРТ
@@ -1268,8 +1285,8 @@
             "ZTE": ["zte", "зте"],
             "Nokia": ["nokia", "нокиа", "нокия"],
             "Motorola": ["motorola", "моторола"],
-            "Sony": ["sony", "сони"],
             "Sony Ericsson": ["sony ericsson", "сони эриксон"],
+            "Sony": ["sony", "сони"],
             "LG": ["lg", "лджи", "элджи"],
             "HTC": ["htc", "хтс", "аштиси"],
             "Asus": ["asus", "асус"],
@@ -1295,7 +1312,7 @@
             "iQOO": ["iqoo", "айку"],
             "TCL": ["tcl", "тсл", "тисиэл"],
             "Unihertz": ["unihertz", "юнигерц"],
-            "IIIF150": ["iiif150", "150"],
+            "IIIF150": ["iiif150", "f150"],
             "KENSHI": ["kenshi", "кенши"],
             "Rikor": ["rikor", "рикор"],
             "Bliss": ["bliss", "блисс"],
@@ -1347,10 +1364,20 @@
             "компьютеров": ["pc", "компьютер", "пк", "моноблок"]
         };
 
+        function matchesBrandKeyword(term, kw) {
+            const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            // Короткие ключи (<= 3 символов) ищем только как отдельное слово
+            if (kw.length <= 3) {
+                return new RegExp(`(^|[^a-zа-яё0-9])${escaped}($|[^a-zа-яё0-9])`, 'i').test(term);
+            }
+            // Длинные ключи ищем с начала слова (чтобы срабатывали падежи вроде «айфона», «телефонов»)
+            return new RegExp(`(^|[^a-zа-яё0-9])${escaped}`, 'i').test(term);
+        }
+
         if (utmTermText) {
             const term = utmTermText.toLowerCase();
             for (const [displayWord, keywords] of Object.entries(brandMap)) {
-                if (keywords.some(kw => term.includes(kw))) {
+                if (keywords.some(kw => matchesBrandKeyword(term, kw))) {
                     words = [displayWord]; 
                     loopTyping = false;    
                     break;                 
@@ -1468,6 +1495,7 @@
         const step2 = document.getElementById('quiz-step-2');
         const step3 = document.getElementById('quiz-step-3');
         const step4 = document.getElementById('quiz-step-4');
+        const quizStatus = document.getElementById('quizStatus');
 
         const modelsContainer = document.getElementById('models-container');
         const problemsContainer = document.getElementById('problems-container');
@@ -1532,6 +1560,7 @@
                                 
                                 const radio = document.querySelector(`input[name="quizBranch"][value="${activeBranchKey}"]`);
                                 if (radio) radio.checked = true;
+                                if (quizStatus) quizStatus.classList.add('hidden');
                                 updateQuizMessengerLinks();
 
                                 step3.classList.add('hidden');
@@ -1561,6 +1590,7 @@
             step2.classList.remove('hidden');
         });
         document.getElementById('btn-back-3').addEventListener('click', () => {
+            if (quizStatus) quizStatus.classList.add('hidden');
             step4.classList.add('hidden');
             step3.classList.remove('hidden');
         });
@@ -1577,12 +1607,20 @@
 
         // phone mask
         const maskPhone = (e) => {
-            let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
-            if (!x[2] && x[1] !== '') {
-                e.target.value = x[1] === '7' || x[1] === '8' ? '+7 ' : '+7 (' + x[1];
-            } else {
-                e.target.value = !x[2] ? '' : '+7 (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : '');
+            let digits = e.target.value.replace(/\D/g, '');
+            if (!digits || (digits.length === 1 && e.inputType === 'deleteContentBackward')) {
+                e.target.value = '';
+                return;
             }
+            if (digits[0] === '8') digits = '7' + digits.slice(1);
+            else if (digits[0] !== '7') digits = '7' + digits;
+
+            const x = digits.slice(0, 11).match(/(\d)(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+            e.target.value = '+7'
+                + (x[2] ? ' (' + x[2] : '')
+                + (x[3] ? ') ' + x[3] : '')
+                + (x[4] ? '-' + x[4] : '')
+                + (x[5] ? '-' + x[5] : '');
         };
         const phoneInputModal = document.getElementById('clientPhone');
         const phoneInputQuiz = document.getElementById('quizPhone');
@@ -1611,6 +1649,7 @@
         const menuLeadButton = document.getElementById('menuLeadButton');
 
         let leadSource = 'Основная форма';
+        let mobileMenuTimer = null;
 
         const openModal = (source = 'Основная форма') => {
             leadSource = source;
@@ -1620,7 +1659,7 @@
             const modalRadio = document.querySelector(`input[name="modalBranch"][value="${targetRadioVal}"]`);
             if (modalRadio) modalRadio.checked = true;
 
-            modal.classList.remove('hidden');
+            showModalEl(modal);
             formStatus.classList.add('hidden');
             setTimeout(() => {
                 const phoneInputFocus = document.getElementById('clientPhone');
@@ -1629,14 +1668,20 @@
         };
 
         const openSideMenu = () => {
+            if (mobileMenuTimer) {
+                clearTimeout(mobileMenuTimer);
+                mobileMenuTimer = null;
+            }
             mobileMenuOverlay.classList.remove('hidden');
             mobileMenu.classList.remove('-translate-x-[400px]');
         };
 
         const closeSideMenu = () => {
             mobileMenu.classList.add('-translate-x-[400px]');
-            setTimeout(() => {
+            if (mobileMenuTimer) clearTimeout(mobileMenuTimer);
+            mobileMenuTimer = setTimeout(() => {
                 mobileMenuOverlay.classList.add('hidden');
+                mobileMenuTimer = null;
             }, 300);
         };
         
@@ -1658,17 +1703,21 @@
         if (btnOpen) btnOpen.addEventListener('click', () => openModal('Кнопка в подвале'));
         if (floatingBtn) floatingBtn.addEventListener('click', () => openModal('Плавающая кнопка'));
         if (courierBtn) courierBtn.addEventListener('click', () => openModal('КНОПКА КУРЬЕРА'));
-        if (btnClose) btnClose.addEventListener('click', () => modal.classList.add('hidden'));
+        if (btnClose) btnClose.addEventListener('click', () => hideModalEl(modal));
+
+        document.querySelectorAll('.price-lead-btn').forEach(btn => {
+            btn.addEventListener('click', () => openModal('Кнопка в прайс-листе'));
+        });
         
         policyLinks.forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                policyModal.classList.remove('hidden');
+                showModalEl(policyModal);
             });
         });
         
         if (closePolicyModal) {
-            closePolicyModal.addEventListener('click', () => policyModal.classList.add('hidden'));
+            closePolicyModal.addEventListener('click', () => hideModalEl(policyModal));
         }
 
         // accordion logic
@@ -1707,24 +1756,25 @@
         let exitPopupShown = false;
 
         document.addEventListener('mouseout', (e) => {
-            if (e.clientY < 10 && !exitPopupShown && window.innerWidth > 768) {
+            const hasOpenModal = !modal.classList.contains('hidden') || !policyModal.classList.contains('hidden');
+            if (!e.relatedTarget && e.clientY < 10 && !exitPopupShown && !hasOpenModal && window.innerWidth > 768) {
                 const exitRadio = document.querySelector(`input[name="exitBranch"][value="${activeBranchKey}"]`);
                 if (exitRadio) exitRadio.checked = true;
 
-                exitPopup.classList.remove('hidden');
+                showModalEl(exitPopup);
                 setTimeout(() => exitPopup.querySelector('div').classList.remove('scale-95'), 10);
                 exitPopupShown = true;
             }
         });
 
         if (closeExitPopup) {
-            closeExitPopup.addEventListener('click', () => exitPopup.classList.add('hidden'));
+            closeExitPopup.addEventListener('click', () => hideModalEl(exitPopup));
         }
         
         window.addEventListener('click', (e) => { 
-            if (e.target === modal) modal.classList.add('hidden'); 
-            if (e.target === exitPopup) exitPopup.classList.add('hidden');
-            if (e.target === policyModal) policyModal.classList.add('hidden');
+            if (e.target === modal) hideModalEl(modal); 
+            if (e.target === exitPopup) hideModalEl(exitPopup);
+            if (e.target === policyModal) hideModalEl(policyModal);
         });
 
         // form submits
@@ -1750,11 +1800,11 @@
                 buttonElement.textContent = originalBtnText;
                 buttonElement.disabled = false;
 
-                if(formElement.id === 'leadForm') {
-                    setTimeout(() => document.getElementById('modal').classList.add('hidden'), 2500);
+                if (formElement.id === 'leadForm') {
+                    setTimeout(() => hideModalEl(document.getElementById('modal')), 2500);
                 }
-                if(formElement.id === 'exitForm') {
-                    setTimeout(() => document.getElementById('exitPopup').classList.add('hidden'), 2500);
+                if (formElement.id === 'exitForm') {
+                    setTimeout(() => hideModalEl(document.getElementById('exitPopup')), 2500);
                 }
             }, 800);
         }
@@ -1797,7 +1847,6 @@
         }
 
         const quizForm = document.getElementById('quizForm');
-        const quizStatus = document.getElementById('quizStatus');
         if (quizForm) {
             quizForm.addEventListener('submit', function(e) {
                 e.preventDefault(); 
